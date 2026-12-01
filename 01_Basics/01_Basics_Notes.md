@@ -190,8 +190,223 @@ Output:
 ```text
 My name is Rose and I am 25 years old.
 ```
-
 **Recommendation:** Prefer f-strings when combining text and variable values.
+
+### Type conversion and Boolean values:
+
+```python
+a = bool(0)
+b = bool(1)
+c = bool("")
+d = bool("False")
+e = bool(-10)
+
+print(a)
+print(b)
+print(c)
+print(d)
+print(e)
+```
+
+```text
+Expected Output:
+
+False
+True
+False
+True
+True
+```
+| Expression | Result | Explanation | 
+| -----------| -------| ------------| 
+| bool(0)	| False	| Zero is falsy| 
+| bool(1)	| True	| Non-zero numbers are truthy| 
+| bool("")	| False	| Empty string is falsy| 
+| bool("False")	| True	| Non-empty string is truthy| 
+| bool(-10)	| True	| Non-zero numbers are truthy| 
+
+Python does not interpret the text "False" as the Boolean value False. It checks whether the string is empty or non-empty.
+bool("False")  # True, bool("0")      # True, bool("Hello")  # True, bool("")       # False
+
+-   Numeric zero -> False
+-   Non-zero number -> True
+-   Empty string -> False
+-   Non-empty string -> True
+
+### (f-strings and type conversion)
+
+```python
+x = "10"
+y = 5
+
+result1 = x * 2
+result2 = int(x) + y
+
+print(f"Result 1: {result1}")
+print(f"Result 2: {result2}")
+print(f"Data type of result1: {type(result1)}")
+print(f"Data type of result2: {type(result2)}")
+
+```
+```text
+Expected Output:
+Result 1: 1010
+Result 2: 15
+Data type of result1:  < class 'str'>
+Data type of result2:  < class 'int'>
+```
+Result 1 is 1010 because its string repetition and not integer multiplication. Hence, it repeats the string twice 1010. This is string repetition, not numerical multiplication.
+
+### Variable assignment and dynamic typing:
+```python
+x = 100
+print(type(x))
+
+x = "Python"
+print(type(x))
+
+x = 25.5
+print(type(x))
+```
+```text
+Expected Output:
+<class `int`>
+<class `str`>
+<class `float`>
+```
+Each assignment binds the variable name x to a new object. Python doesn't permanently associate a variable name with one data type. Python is dynamically typed, but it is also strongly typed. That means it doesn't automatically allow incompatible operations such as adding a string and an integer.
+
+Example:
+```python
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+height = float(input("Enter your height: "))
+
+print("Name: " + name)
+print("Age: " + age)
+print("Height: " + height)
+```
+```text
+Assume the user enters:
+Rose
+25
+1.65
+```
+
+```text
+Expected output:
+Name : Rose
+  print("Age: " + age)
+          ~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "int") to str
+ print("Height: " + height)
+          ~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "float") to str
+
+```
+- "Age: " is str, whereas age is int.
+- "Height: " is str, whereas height is float.
+Python raises a TypeError because it cannot concatenate these incompatible types directly.
+
+***Corrected program:***
+```python
+
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+height = float(input("Enter your height: "))
+
+print(f"Name: {name}")
+print(f"Age: {age}")
+print(f"Height: {height}")
+"""0r
+print(f"Name: {name}\nAge: {age}\nHeight: {height}")
+"""
+```
+```text
+Expected output:
+Name: Rose
+Age: 25
+Height: 1.65
+```
+
+### type(int) to type(float):
+```python
+a = 10
+b = "20"
+c = 5.0
+
+result = a + int(b) + c
+
+print(result)
+print(type(result))
+```
+Step by step:
+1. a = 10 -> int
+2. int(b) = 20 -> int
+3. c = 5.0 -> float
+
+Therefore 10 + 20 + 5.0 = 35.0 Python performs numeric type promotion here- when an integer and a float participate in arithmetic addition, the integer is converted to a float for the operation. So, expected output is
+```text
+35.0
+<class 'float'>
+```
+
+**Example:**
+```python
+x = 5
+y = "5"
+
+print(x + x)
+print(y + y)
+print(str(x) + y)
+print(x * 2)
+print(y * 2)
+```
+|Statement	| Output	| Data type| Notes | 
+|----------|-------|---------|-------------| 
+|x + x	| 10	| int | For integers, + performs arithmetic addition.| 
+y + y	|55	|str| For strings, + performs concatenation. |
+str(x) + y	|55	|str|- |
+x * 2	|10	|int| For integers, * performs arithmetic multiplication.|
+y * 2	|55	|str| For strings, * repeats the string.|
+
+### Numeric string  into a float:
+```python
+a = input("Enter a number: ")  # User enters 10
+b = 20
+
+c = int(a) + b
+d = str(c) + "5"
+e = float(d)
+
+print(c)
+print(d)
+print(e)
+
+print(type(c))
+print(type(d))
+print(type(e))
+```
+
+| Variable	| Operation	| Value	| Data type| 
+|-----------| -----------| -------| -------| 
+| a	| User input| 	"10"	| str| 
+| b	| Assignment	| 20	| int| 
+| c	| 10 + 20	| 30	| int| 
+| d	| "30" + "5"| 	"305"	| str| 
+| e | float("305")| 305.0| 	float | 
+
+```text
+Expected output:
+30
+305
+305.0
+<class 'int'>
+<class 'str'>
+<class 'float'>
+```
+Python can convert strings containing valid numeric representations, 
+float("305")  as  # 305.0   float("30.5")  as # 30.5    int("305")    as  # 305 but float("Python")  # ValueError.  The important distinction is that float() can convert a numeric string, but not arbitrary text.
 
 ## 7. Practice Exercise – Day 1
 
